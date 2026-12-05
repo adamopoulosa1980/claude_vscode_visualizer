@@ -24,5 +24,6 @@ atlas_creds.txt
 **/*creds*
 **/.env*
 docs/**
+promo/**
 README.marketplace.md
 README.md
