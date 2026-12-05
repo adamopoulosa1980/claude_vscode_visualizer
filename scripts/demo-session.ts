@@ -9,7 +9,10 @@
 // sensitivity analysis that is still running.
 //
 //   npx esbuild scripts/demo-session.ts --bundle --platform=node --outfile=scripts/.demo.js
-//   node scripts/.demo.js <out.json>
+//   node scripts/.demo.js <out.json> [frames.json]
+//
+// With a second path it also writes the session as it grows, one state per
+// step of the log (for the README animation, scripts/demo-gif.mjs).
 import fs from "node:fs"
 import { loadSession } from "../src/reducer"
 
@@ -167,8 +170,21 @@ const last = Math.max(...[...main, ...sub].map((l) => (typeof l.timestamp === "s
 const shift = Date.now() - 20_000 - last
 for (const l of [...main, ...sub]) if (typeof l.timestamp === "string") l.timestamp = new Date(Date.parse(l.timestamp) + shift).toISOString()
 
-const state = loadSession("3f9c2a7e-demo-4c1b-9a55-1d2e3f4a5b6c", main, [
-  { agentId: "a1d2e3f4demo", lines: sub, meta: { agentType: "Explore", description: "Diagnose divergences in the hierarchical calibration model", toolUseId: agentUse } },
-]).snapshot()
+const SESSION = "3f9c2a7e-demo-4c1b-9a55-1d2e3f4a5b6c"
+const META = { agentType: "Explore", description: "Diagnose divergences in the hierarchical calibration model", toolUseId: agentUse }
+const tsOf = (l: Line) => (typeof l.timestamp === "string" ? Date.parse(l.timestamp) : 0)
+/** The session after its first n main-log lines (subagent lines up to the same time). */
+const stateAt = (n: number) => {
+  const prefix = main.slice(0, n)
+  const until = Math.max(0, ...prefix.map(tsOf))
+  return loadSession(SESSION, prefix, [{ agentId: "a1d2e3f4demo", lines: sub.filter((l) => tsOf(l) <= until), meta: META }]).snapshot()
+}
+const state = stateAt(main.length)
 fs.writeFileSync(process.argv[2] ?? "demo-state.json", JSON.stringify(state))
+if (process.argv[3]) {
+  // One frame per timestamped line; the last one is the full session.
+  const frames = main.map((l, i) => (tsOf(l) ? stateAt(i + 1) : null)).filter((s) => s && Object.keys(s.nodes).length)
+  fs.writeFileSync(process.argv[3], JSON.stringify(frames))
+  console.log(`demo: ${frames.length} frames`)
+}
 console.log(`demo: ${Object.keys(state.nodes).length} nodes, ${state.runs?.length} runs, running=${state.executionStarted && !state.executionEnded}`)

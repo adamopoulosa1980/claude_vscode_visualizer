@@ -44,7 +44,8 @@ for (const [id, text] of Object.entries(en)) bundle[id] = text
 for (const s of [...runtime].sort()) bundle[s] = s
 const bundleText = JSON.stringify(bundle, null, 2) + "\n"
 const bundlePath = path.join(root, "l10n", "bundle.l10n.json")
-const current = fs.existsSync(bundlePath) ? fs.readFileSync(bundlePath, "utf8") : ""
+// Line endings do not count: Windows checkouts may turn LF into CRLF.
+const current = fs.existsSync(bundlePath) ? fs.readFileSync(bundlePath, "utf8").replace(/\r\n/g, "\n") : ""
 if (current !== bundleText) {
   if (checkOnly) errors.push("l10n/bundle.l10n.json is out of date: run `npm run l10n`")
   else {
