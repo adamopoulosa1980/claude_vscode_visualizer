@@ -1,10 +1,10 @@
 {
-  "extension.displayName": "Claude Agent Visualizer",
+  "extension.displayName": "Agent Visualizer for Claude Code",
   "extension.description": "Live view of what Claude Code is doing: steps, tool calls, subagents and tokens, read from its local session logs. Community extension, not an official Anthropic product.",
   "command.category": "Agent Visualizer",
   "command.open.title": "Open",
   "command.toggleAllSessions.title": "Toggle Sessions Outside Workspace",
-  "config.title": "Claude Agent Visualizer",
+  "config.title": "Agent Visualizer for Claude Code",
   "config.projectsDir.description": "Folder that holds the Claude Code session logs. Leave empty for `~/.claude/projects`. Must be a local folder (network paths are ignored). Can only be set in user settings.",
   "config.showAllSessions.description": "List sessions from every project, not only those whose working folder is inside the open workspace.",
   "config.showStatusBar.description": "Show the Agent Visualizer item in the status bar.",

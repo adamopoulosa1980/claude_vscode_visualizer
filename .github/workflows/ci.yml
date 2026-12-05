@@ -37,11 +37,11 @@ jobs:
       - run: npm run l10n:check
       - run: npm test
       - run: npm run build
-      - run: npx vsce package --no-dependencies --out claude-agent-visualizer.vsix
+      - run: npx vsce package --no-dependencies --out agent-visualizer-for-claude-code.vsix
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: vsix
-          path: claude-agent-visualizer.vsix
+          path: agent-visualizer-for-claude-code.vsix
           retention-days: 30
 
   cve-scan:

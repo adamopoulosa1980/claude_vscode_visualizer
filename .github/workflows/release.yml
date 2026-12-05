@@ -31,11 +31,11 @@ jobs:
       - run: npm run l10n:check
       - run: npm test
       - run: npm run build
-      - run: npx vsce package --no-dependencies --out "claude-agent-visualizer-${GITHUB_REF_NAME}.vsix"
+      - run: npx vsce package --no-dependencies --out "agent-visualizer-for-claude-code-${GITHUB_REF_NAME}.vsix"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: vsix
-          path: claude-agent-visualizer-*.vsix
+          path: agent-visualizer-for-claude-code-*.vsix
 
   bom:
     runs-on: ubuntu-latest
@@ -70,7 +70,7 @@ jobs:
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes claude-agent-visualizer-*.vsix
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes agent-visualizer-for-claude-code-*.vsix
 
   attach-bom:
     needs: [publish, bom]

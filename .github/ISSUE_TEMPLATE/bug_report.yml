@@ -29,7 +29,7 @@ body:
     id: version
     attributes:
       label: Extension version
-      placeholder: "0.5.0 (Extensions view → Claude Agent Visualizer)"
+      placeholder: "0.5.0 (Extensions view → Agent Visualizer for Claude Code)"
     validations:
       required: true
   - type: input

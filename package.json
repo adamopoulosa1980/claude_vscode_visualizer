@@ -1,9 +1,9 @@
 {
-  "name": "claude-agent-visualizer",
+  "name": "agent-visualizer-for-claude-code",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
   "version": "0.5.0",
-  "publisher": "local",
+  "publisher": "ASSERT-PC",
   "private": true,
   "license": "MIT",
   "author": {
@@ -33,6 +33,7 @@
     "developer-tools"
   ],
   "icon": "media/icon.png",
+  "preview": true,
   "galleryBanner": {
     "color": "#0b1226",
     "theme": "dark"
