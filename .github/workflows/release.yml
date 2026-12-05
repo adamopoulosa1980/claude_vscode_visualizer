@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -31,8 +31,9 @@ jobs:
       - run: npm run l10n:check
       - run: npm test
       - run: npm run build
-      - run: npx vsce package --no-dependencies --out "agent-visualizer-for-claude-code-${GITHUB_REF_NAME}.vsix"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - run: node scripts/marketplace-readme.mjs
+      - run: npx vsce package --no-dependencies --readme-path README.marketplace.md --out "agent-visualizer-for-claude-code-${GITHUB_REF_NAME}.vsix"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vsix
           path: agent-visualizer-for-claude-code-*.vsix
@@ -44,7 +45,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -53,7 +54,7 @@ jobs:
       - run: |
           node scripts/bom.mjs bom
           for f in sbom.cdx.json sbom-build.cdx.json cbom.cdx.json; do mv "bom/$f" "bom/${GITHUB_REF_NAME}-$f"; done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bom
           path: bom/

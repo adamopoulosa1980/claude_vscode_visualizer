@@ -6,7 +6,8 @@
 # Agent Visualizer for Claude Code
 
 [![CI](https://github.com/adamopoulosa1980/claude_vscode_visualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.5.0-4fd1ff)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
+[![Release](https://img.shields.io/github/v/release/adamopoulosa1980/claude_vscode_visualizer?color=4fd1ff)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
+[![Marketplace](https://img.shields.io/badge/VS%20Marketplace-install-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ASSERT-PC.agent-visualizer-for-claude-code)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.90-007ACC?logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)
 [![Claude Code](https://img.shields.io/badge/for-Claude%20Code-D97757)](https://docs.anthropic.com/en/docs/claude-code)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)

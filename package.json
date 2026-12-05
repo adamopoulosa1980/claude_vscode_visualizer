@@ -2,7 +2,7 @@
   "name": "agent-visualizer-for-claude-code",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "ASSERT-PC",
   "private": true,
   "license": "MIT",
@@ -33,7 +33,6 @@
     "developer-tools"
   ],
   "icon": "media/icon.png",
-  "preview": true,
   "galleryBanner": {
     "color": "#0b1226",
     "theme": "dark"
@@ -234,7 +233,7 @@
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p gui",
     "test": "node scripts/vitest.mjs",
     "l10n:check": "node scripts/check-l10n.mjs --check",
-    "package": "npm run build && vsce package --no-dependencies",
+    "package": "npm run build && node scripts/marketplace-readme.mjs && vsce package --no-dependencies --readme-path README.marketplace.md",
     "vscode:prepublish": "npm run build",
     "l10n": "node scripts/check-l10n.mjs",
     "bom": "node scripts/bom.mjs",
