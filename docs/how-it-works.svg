@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="t d">
-  <title id="t">How Claude Agent Visualizer works</title>
+  <title id="t">How Agent Visualizer for Claude Code works</title>
   <desc id="d">Three stages. Record: Claude Code (CLI, VS Code extension, desktop app) writes a session log for every session, with subagent logs beside it; the extension follows these files on the local disk. See: a reducer turns the log lines into a live graph shown as a neural map, a timeline, agent cards and a thought stream, grouped by prompt and plan phase. Reuse: a run can be distilled locally into a Markdown plan skeleton, generalized by an LLM after explicit consent, and saved as a Claude Code skill.</desc>
 
   <defs>
@@ -42,7 +42,7 @@
   <rect x="0.75" y="0.75" width="1198.5" height="718.5" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
 
   <!-- header -->
-  <text x="40" y="52" class="sans" font-size="13" font-weight="700" letter-spacing="3" fill="#4fd1ff">CLAUDE AGENT VISUALIZER</text>
+  <text x="40" y="52" class="sans" font-size="13" font-weight="700" letter-spacing="3" fill="#4fd1ff">AGENT VISUALIZER</text>
   <text x="40" y="92" class="sans ink" font-size="34" font-weight="800">See what your coding agent is doing, as it does it</text>
   <rect x="40" y="104" width="120" height="4" rx="2" fill="url(#title)"/>
   <text x="40" y="134" class="sans mute" font-size="17">Claude Code's own session logs, followed live on your disk, turned into a graph you can read, debug and reuse.</text>

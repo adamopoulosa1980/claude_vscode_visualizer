@@ -3,7 +3,7 @@
   <img src="https://raw.githubusercontent.com/adamopoulosa1980/node-red-sap/master/docs/assets/assert-logo-light.png" alt="ASSERT" height="26">
 </picture>
 
-# Claude Agent Visualizer
+# Agent Visualizer for Claude Code
 
 [![CI](https://github.com/adamopoulosa1980/claude_vscode_visualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-0.5.0-4fd1ff)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
@@ -182,11 +182,11 @@ skill is saved with your edits; review generated instructions before saving.
 
 ## Install
 
-From the **Visual Studio Marketplace**: search for *Claude Agent Visualizer* in
+From the **Visual Studio Marketplace**: search for *Agent Visualizer for Claude Code* in
 the Extensions view, or run:
 
 ```
-code --install-extension ASSERT-PC.claude-agent-visualizer
+code --install-extension ASSERT-PC.agent-visualizer-for-claude-code
 ```
 
 Or download the `.vsix` from the [latest release](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
@@ -194,7 +194,7 @@ Or download the `.vsix` from the [latest release](https://github.com/adamopoulos
 **Install from VSIX…**, or:
 
 ```
-code --install-extension claude-agent-visualizer-<version>.vsix
+code --install-extension agent-visualizer-for-claude-code-<version>.vsix
 ```
 
 Open it with **Agent Visualizer: Open** or the **Claude** item in the status bar.
@@ -315,7 +315,7 @@ attach real session logs (there is a sanitizer for that).
 
 ## Not an official Anthropic product
 
-Claude Agent Visualizer is an independent, community-built extension. It is
+Agent Visualizer for Claude Code is an independent, community-built extension. It is
 not developed, endorsed, sponsored or supported by Anthropic, and it uses no
 private Anthropic interface: only the session logs that Claude Code writes to
 your disk, whose format is undocumented and may change. Claude and Claude

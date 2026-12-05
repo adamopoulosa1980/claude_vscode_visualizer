@@ -9,7 +9,7 @@ and a fix will be released with a note in the release.
 
 ## What matters most here
 
-Claude Agent Visualizer reads Claude Code session logs, which contain private
+Agent Visualizer for Claude Code reads Claude Code session logs, which contain private
 conversations, prompts, tool inputs and outputs. Reports about any of these
 are especially welcome:
 

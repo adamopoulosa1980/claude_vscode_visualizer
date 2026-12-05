@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Security review of the Claude Agent Visualizer VS Code extension — implementation, webview hardening, privacy of session logs, dependencies (SBOM/CVE) and cryptography (CBOM). Use for PR reviews, periodic full reviews, or when asked about the extension's security status. Read-only; reports findings, never edits code.
+description: Security review of the Agent Visualizer for Claude Code VS Code extension — implementation, webview hardening, privacy of session logs, dependencies (SBOM/CVE) and cryptography (CBOM). Use for PR reviews, periodic full reviews, or when asked about the extension's security status. Read-only; reports findings, never edits code.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---

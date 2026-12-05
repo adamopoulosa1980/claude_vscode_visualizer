@@ -1,5 +1,5 @@
 {
-  "name": "claude-agent-visualizer",
+  "name": "agent-visualizer-for-claude-code",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
   "version": "0.5.0",
