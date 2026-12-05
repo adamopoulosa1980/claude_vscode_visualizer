@@ -3,7 +3,7 @@
   <img src="https://raw.githubusercontent.com/adamopoulosa1980/node-red-sap/master/docs/assets/assert-logo-light.png" alt="ASSERT" height="26">
 </picture>
 
-# Claude Agent Visualizer
+# Agent Visualizer for Claude Code
 
 [![CI](https://github.com/adamopoulosa1980/claude_vscode_visualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-0.5.0-4fd1ff)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
@@ -182,11 +182,19 @@ skill is saved with your edits; review generated instructions before saving.
 
 ## Install
 
-Download the `.vsix` from the [latest release](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases),
-then in VS Code: Extensions → `⋯` → **Install from VSIX…**, or:
+From the **Visual Studio Marketplace**: search for *Agent Visualizer for Claude Code* in
+the Extensions view, or run:
 
 ```
-code --install-extension claude-agent-visualizer-<version>.vsix
+code --install-extension ASSERT-PC.agent-visualizer-for-claude-code
+```
+
+Or download the `.vsix` from the [latest release](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
+(the same file the Marketplace serves), then in VS Code: Extensions → `⋯` →
+**Install from VSIX…**, or:
+
+```
+code --install-extension agent-visualizer-for-claude-code-<version>.vsix
 ```
 
 Open it with **Agent Visualizer: Open** or the **Claude** item in the status bar.
@@ -271,6 +279,7 @@ Only the build gates a change; every security job is **non-blocking**.
 | `security-remediation.yml` | daily, after CI on `master`, manual | Upgrades vulnerable dependencies; if the build then breaks, Claude fixes the code. Opens a PR for review, never merges |
 | `security-review.yml` | PRs, weekly, manual | Claude runs the `security-reviewer` agent: a PR comment, or an issue for the weekly review |
 | `release.yml` | tag `vX.Y.Z` | Builds the `.vsix` and publishes a GitHub release with the SBOMs and CBOM of that version |
+| `publish.yml` | after a successful release, manual | Publishes that release's `.vsix` to the Visual Studio Marketplace by trusted publishing (OIDC); no token is stored |
 
 Bills of materials per version (`npm run bom` → `sbom/<version>/`):
 `sbom.cdx.json` (what ships in the `.vsix`), `sbom-build.cdx.json` (the build
@@ -306,7 +315,7 @@ attach real session logs (there is a sanitizer for that).
 
 ## Not an official Anthropic product
 
-Claude Agent Visualizer is an independent, community-built extension. It is
+Agent Visualizer for Claude Code is an independent, community-built extension. It is
 not developed, endorsed, sponsored or supported by Anthropic, and it uses no
 private Anthropic interface: only the session logs that Claude Code writes to
 your disk, whose format is undocumented and may change. Claude and Claude

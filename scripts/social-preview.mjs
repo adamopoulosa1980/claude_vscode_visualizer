@@ -25,8 +25,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.
   <circle cx="1240" cy="640" r="380" fill="url(#gb)"/>
 
   <image x="48" y="52" width="64" height="64" href="${icon}"/>
-  <text x="128" y="80" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#4fd1ff">CLAUDE AGENT VISUALIZER</text>
-  <text x="128" y="104" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa6c7">for VS Code · by assert</text>
+  <text x="128" y="80" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#4fd1ff">AGENT VISUALIZER</text>
+  <text x="128" y="104" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9aa6c7">for Claude Code · VS Code · by assert</text>
 
   <text font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="800" fill="#f2f5ff" font-size="46">
     <tspan x="48" y="196">See what your</tspan>

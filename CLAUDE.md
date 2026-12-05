@@ -210,6 +210,16 @@ gui/                    copied from agent-visualizer-v1/src/gui, plus a small
   with `name` and `description` frontmatter. Skill tool calls are labelled
   with the skill name, and the skeleton lists them under *Skills used*. The
   injected skill body (an `isMeta` line) is never copied into the skeleton.
+- **Commit attribution.** The project is maintained by atlas, a self-evolving
+  agent project run by Alex Adamopoulos at assert.gr. Commits are authored
+  as `Alex Adamopoulos <info@assert.gr>` (the repository's git identity),
+  and every commit message ends with one trailer block, with no blank line
+  between the lines (otherwise GitHub only reads the last one):
+
+  ```
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Co-Authored-By: atlas <info@assert.gr>
+  ```
 - **Git flow.** `master` holds releases only (tags `vX.Y.Z`); `develop` is
   the integration branch. Work happens on `feature/*` or `fix/*` branched
   from `develop` and merges back by pull request. `release/X.Y.Z` and

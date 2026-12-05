@@ -11,7 +11,7 @@
 // picks the category).
 export const en = {
   // Top bar
-  "hud.title": "CLAUDE AGENT VISUALIZER",
+  "hud.title": "AGENT VISUALIZER",
   "hud.session": "SID {0}",
   "hud.status.running": "LIVE",
   "hud.status.done": "COMPLETE",
