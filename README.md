@@ -182,8 +182,16 @@ skill is saved with your edits; review generated instructions before saving.
 
 ## Install
 
-Download the `.vsix` from the [latest release](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases),
-then in VS Code: Extensions → `⋯` → **Install from VSIX…**, or:
+From the **Visual Studio Marketplace**: search for *Claude Agent Visualizer* in
+the Extensions view, or run:
+
+```
+code --install-extension ASSERT-PC.claude-agent-visualizer
+```
+
+Or download the `.vsix` from the [latest release](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
+(the same file the Marketplace serves), then in VS Code: Extensions → `⋯` →
+**Install from VSIX…**, or:
 
 ```
 code --install-extension claude-agent-visualizer-<version>.vsix
@@ -271,6 +279,7 @@ Only the build gates a change; every security job is **non-blocking**.
 | `security-remediation.yml` | daily, after CI on `master`, manual | Upgrades vulnerable dependencies; if the build then breaks, Claude fixes the code. Opens a PR for review, never merges |
 | `security-review.yml` | PRs, weekly, manual | Claude runs the `security-reviewer` agent: a PR comment, or an issue for the weekly review |
 | `release.yml` | tag `vX.Y.Z` | Builds the `.vsix` and publishes a GitHub release with the SBOMs and CBOM of that version |
+| `publish.yml` | after a successful release, manual | Publishes that release's `.vsix` to the Visual Studio Marketplace by trusted publishing (OIDC); no token is stored |
 
 Bills of materials per version (`npm run bom` → `sbom/<version>/`):
 `sbom.cdx.json` (what ships in the `.vsix`), `sbom-build.cdx.json` (the build
