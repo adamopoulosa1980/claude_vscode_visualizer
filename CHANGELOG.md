@@ -1,8 +1,18 @@
 # Changelog
 
 All notable changes to Agent Visualizer for Claude Code. Versions follow
-[semantic versioning](https://semver.org); while on 0.x the extension is a
-preview.
+[semantic versioning](https://semver.org).
+
+## [0.5.1] - 2026-12-05
+
+### Fixed
+- The Marketplace page showed the logo markup as text, and the
+  "not an official Anthropic product" note as a raw [!NOTE] marker, in thedescription.
+
+### Changed
+- No longer marked as a preview.
+- Release workflow: GitHub Actions updated (upload-artifact 7, setup-node 7,
+  OSV-Scanner 2.7).
 
 ## [0.5.0] - 2026-12-05
 
@@ -42,4 +52,5 @@ First public release.
   (non-blocking); SBOM and CBOM (CycloneDX 1.6) attached to every release.
 - Published to the Visual Studio Marketplace by trusted publishing (OIDC).
 
+[0.5.1]: https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases/tag/v0.5.1
 [0.5.0]: https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases/tag/v0.5.0

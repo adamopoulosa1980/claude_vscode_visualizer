@@ -2,7 +2,7 @@
   "name": "agent-visualizer-for-claude-code",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "ASSERT-PC",
   "private": true,
   "license": "MIT",
