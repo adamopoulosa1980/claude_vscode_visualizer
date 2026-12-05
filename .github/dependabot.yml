@@ -9,6 +9,15 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     labels: [dependencies]
+    # The runtime types must match the oldest supported VS Code
+    # (engines.vscode ^1.90.0 → Electron with Node 20). Newer majors would let
+    # code compile against APIs that do not exist at runtime. Bump these
+    # together with engines.vscode, by hand.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/vscode"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       build-tooling:
         dependency-type: development

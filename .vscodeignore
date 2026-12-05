@@ -13,8 +13,8 @@ node_modules/**
 **/*.map
 *.mjs
 tsconfig.json
-vite.config.ts
-vitest.config.ts
+vite.config.mts
+vitest.config.mts
 CLAUDE.md
 .gitignore
 dist/smoke.js

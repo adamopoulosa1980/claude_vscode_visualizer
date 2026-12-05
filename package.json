@@ -248,7 +248,7 @@
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^7.0.1",
     "@resvg/resvg-js": "^2.6.2",
-    "@types/node": "^26.6.11",
+    "@types/node": "^20.19.43",
     "@types/three": "^0.178.1",
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^4.1.1",
