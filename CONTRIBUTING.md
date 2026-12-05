@@ -46,7 +46,7 @@ npm run l10n:check
 Press **F5** in VS Code to start an Extension Development Host with the
 extension loaded, then run **Agent Visualizer: Open**.
 
-`npm run screenshots` regenerates the README images from a synthetic demo
+`npm run screenshots` and `npm run demo-gif` regenerate the README images and animation from a synthetic demo
 session (`scripts/demo-session.ts`), never from real logs.
 
 ## Branches (git flow)
@@ -72,8 +72,8 @@ pull request with a green CI.
 
 Pushing a tag `vX.Y.Z` (it must match `package.json`) publishes the release:
 `release.yml` attaches the `.vsix`, SBOMs and CBOM to a GitHub release, then
-`publish.yml` sends that same `.vsix` to the Visual Studio Marketplace by
-trusted publishing. Only maintainers push tags.
+`publish.yml` sends that same `.vsix` to the Visual Studio Marketplace and
+Open VSX by trusted publishing. Only maintainers push tags.
 
 ## Pull requests
 

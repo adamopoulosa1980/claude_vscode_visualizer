@@ -24,13 +24,10 @@ fs.mkdirSync(outDir, { recursive: true })
 
 // ── SBOMs (official CycloneDX generator) ─────────────────────────────────
 const cyclonedx = path.join(root, "node_modules", "@cyclonedx", "cyclonedx-npm", "bin", "cyclonedx-npm-cli.js")
-// The build SBOM tolerates npm-ls problems: @types/node is pinned to the Node of
-// the oldest supported VS Code (20), below the optional peer range vitest
-// declares, which npm ls reports as "invalid". The shipped SBOM stays strict.
 const sbom = (file, omitDev) =>
   execFileSync(
     process.execPath,
-    [cyclonedx, "--spec-version", "1.6", "--output-format", "JSON", "--output-reproducible", ...(omitDev ? ["--omit", "dev"] : ["--ignore-npm-errors"]), "--output-file", path.join(outDir, file), path.join(root, "package.json")],
+    [cyclonedx, "--spec-version", "1.6", "--output-format", "JSON", "--output-reproducible", ...(omitDev ? ["--omit", "dev"] : []), "--output-file", path.join(outDir, file), path.join(root, "package.json")],
     { stdio: ["ignore", "ignore", "inherit"], cwd: root },
   )
 sbom("sbom.cdx.json", true)

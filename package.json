@@ -2,7 +2,7 @@
   "name": "agent-visualizer-for-claude-code",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "publisher": "ASSERT-PC",
   "private": true,
   "license": "MIT",
@@ -239,7 +239,8 @@
     "bom": "node scripts/bom.mjs",
     "audit:ci": "npm audit --audit-level=low",
     "icon": "node scripts/icon.mjs",
-    "screenshots": "npm run build:web && node scripts/screenshots.mjs"
+    "screenshots": "npm run build:web && node scripts/screenshots.mjs",
+    "demo-gif": "npm run build:web && node scripts/demo-gif.mjs"
   },
   "dependencies": {
     "solid-js": "^1.9.0",
@@ -253,12 +254,16 @@
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
+    "gifenc": "^1.0.3",
+    "ovsx": "^1.4.0",
+    "pngjs": "^7.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vite-plugin-solid": "^2.11.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.8",
+    "@types/node": "$@types/node"
   }
 }
