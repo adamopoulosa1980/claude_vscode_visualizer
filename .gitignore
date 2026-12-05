@@ -12,3 +12,4 @@ atlas_creds.txt
 .env*
 scripts/.icon-*.png
 scripts/.demo.js
+README.marketplace.md

@@ -37,7 +37,8 @@ jobs:
       - run: npm run l10n:check
       - run: npm test
       - run: npm run build
-      - run: npx vsce package --no-dependencies --out agent-visualizer-for-claude-code.vsix
+      - run: node scripts/marketplace-readme.mjs
+      - run: npx vsce package --no-dependencies --readme-path README.marketplace.md --out agent-visualizer-for-claude-code.vsix
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vsix

@@ -33,7 +33,6 @@
     "developer-tools"
   ],
   "icon": "media/icon.png",
-  "preview": true,
   "galleryBanner": {
     "color": "#0b1226",
     "theme": "dark"
@@ -234,7 +233,7 @@
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p gui",
     "test": "node scripts/vitest.mjs",
     "l10n:check": "node scripts/check-l10n.mjs --check",
-    "package": "npm run build && vsce package --no-dependencies",
+    "package": "npm run build && node scripts/marketplace-readme.mjs && vsce package --no-dependencies --readme-path README.marketplace.md",
     "vscode:prepublish": "npm run build",
     "l10n": "node scripts/check-l10n.mjs",
     "bom": "node scripts/bom.mjs",
