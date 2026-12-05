@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.vsix
+scripts/.smoke.js
+sbom/
+bom-out/
+atlas_creds.txt
+# Local credentials: never commit or package
+atlas_creds.txt
+*creds*.txt
+*.env
+.env*
+scripts/.icon-*.png
+scripts/.demo.js

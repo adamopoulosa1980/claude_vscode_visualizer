@@ -1,0 +1,26 @@
+# Only dist/, l10n/, the manifest and docs ship in the .vsix.
+.vscode/**
+.github/**
+.claude/**
+gui/**
+src/**
+test/**
+scripts/**
+sbom/**
+bom-out/**
+node_modules/**
+**/*.ts
+**/*.map
+*.mjs
+tsconfig.json
+vite.config.ts
+vitest.config.ts
+CLAUDE.md
+.gitignore
+dist/smoke.js
+
+# Local credentials: never package
+atlas_creds.txt
+**/*creds*
+**/.env*
+docs/**

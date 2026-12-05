@@ -1,0 +1,144 @@
+# Git flow: feature/* → PR into develop; release/* and hotfix/* → PR into
+# master, tagged vX.Y.Z. CI runs on pushes to master and develop and on every PR.
+#
+# Build is the only gate. Security scans and BOMs run alongside it and never
+# fail the pipeline: they report (job summary, artifacts, code scanning) and
+# the remediation workflow turns findings into a pull request.
+name: CI
+
+on:
+  push:
+    branches: [master, develop]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run l10n:check
+      - run: npm test
+      - run: npm run build
+      - run: npx vsce package --no-dependencies --out claude-agent-visualizer.vsix
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vsix
+          path: claude-agent-visualizer.vsix
+          retention-days: 30
+
+  cve-scan:
+    name: CVE scan (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: npm audit
+        id: audit
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e '
+            const r = require("./npm-audit.json");
+            const v = r.metadata?.vulnerabilities ?? {};
+            const total = v.total ?? 0;
+            const lines = [
+              "## npm audit",
+              "",
+              total ? `**${total} vulnerable package(s)**: critical ${v.critical}, high ${v.high}, moderate ${v.moderate}, low ${v.low}` : "No known vulnerabilities.",
+              "",
+              ...Object.values(r.vulnerabilities ?? {}).map((x) => `- \`${x.name}\` (${x.severity})${x.isDirect ? " direct" : ""}: fix ${x.fixAvailable ? "available" : "not available"}`),
+            ];
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `total=${total}\n`);
+          '
+      - name: OSV-Scanner (lockfile)
+        uses: google/osv-scanner-action/osv-scanner-action@e69cc6c86b31f1e7e23935bbe7031b50e51082de # v2.0.2
+        with:
+          scan-args: |-
+            --lockfile=package-lock.json
+            --format=sarif
+            --output=osv.sarif
+        continue-on-error: true
+      - name: Upload OSV results to code scanning
+        if: always() && hashFiles('osv.sarif') != ''
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
+        with:
+          sarif_file: osv.sarif
+          category: osv-scanner
+        continue-on-error: true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: cve-reports
+          path: |
+            npm-audit.json
+            osv.sarif
+          if-no-files-found: ignore
+      - name: Note
+        if: steps.audit.outputs.total != '0'
+        run: echo "::warning::Vulnerable dependencies found. The Security remediation workflow will open a fix PR."
+
+  dependency-review:
+    name: Dependency review (non-blocking)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.9.0
+        with:
+          comment-summary-in-pr: on-failure
+          fail-on-severity: low
+
+  bom:
+    name: SBOM and CBOM (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node scripts/bom.mjs bom-out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: bom-${{ github.sha }}
+          path: bom-out/
+          retention-days: 90

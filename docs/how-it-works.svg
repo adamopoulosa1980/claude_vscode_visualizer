@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="t d">
+  <title id="t">How Claude Agent Visualizer works</title>
+  <desc id="d">Three stages. Record: Claude Code (CLI, VS Code extension, desktop app) writes a session log for every session, with subagent logs beside it; the extension follows these files on the local disk. See: a reducer turns the log lines into a live graph shown as a neural map, a timeline, agent cards and a thought stream, grouped by prompt and plan phase. Reuse: a run can be distilled locally into a Markdown plan skeleton, generalized by an LLM after explicit consent, and saved as a Claude Code skill.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1022"/>
+      <stop offset="1" stop-color="#171a3a"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fd1ff" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#4fd1ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b18cff" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#b18cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4fd1ff"/>
+      <stop offset="0.5" stop-color="#ffc857"/>
+      <stop offset="1" stop-color="#b18cff"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="720" rx="24"/></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .ink  { fill: #f2f5ff; }
+      .mute { fill: #9aa6c7; }
+      .card { fill: #ffffff; fill-opacity: 0.045; stroke-width: 1.5; }
+      .well { fill: #05070f; fill-opacity: 0.55; }
+      .flow { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 9; animation: flow 1.1s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -22; } }
+      @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="720" fill="url(#bg)"/>
+    <circle cx="120" cy="60" r="320" fill="url(#glowA)"/>
+    <circle cx="1100" cy="680" r="360" fill="url(#glowB)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="718.5" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <!-- header -->
+  <text x="40" y="52" class="sans" font-size="13" font-weight="700" letter-spacing="3" fill="#4fd1ff">CLAUDE AGENT VISUALIZER</text>
+  <text x="40" y="92" class="sans ink" font-size="34" font-weight="800">See what your coding agent is doing, as it does it</text>
+  <rect x="40" y="104" width="120" height="4" rx="2" fill="url(#title)"/>
+  <text x="40" y="134" class="sans mute" font-size="17">Claude Code's own session logs, followed live on your disk, turned into a graph you can read, debug and reuse.</text>
+
+  <!-- ============ 1 · RECORD ============ -->
+  <rect x="40" y="160" width="320" height="470" rx="18" class="card" stroke="#4fd1ff" stroke-opacity="0.45"/>
+  <circle cx="74" cy="196" r="16" fill="#4fd1ff"/>
+  <text x="74" y="202" text-anchor="middle" class="sans" font-size="17" font-weight="800" fill="#0b1022">1</text>
+  <text x="102" y="194" class="sans ink" font-size="20" font-weight="700">Record</text>
+  <text x="102" y="213" class="sans mute" font-size="13.5">Claude Code already writes it</text>
+
+  <rect x="60" y="232" width="280" height="36" rx="8" class="well"/>
+  <text x="74" y="255" class="mono ink" font-size="14"><tspan fill="#4fd1ff">CLI</tspan> · <tspan fill="#4fd1ff">VS Code</tspan> · <tspan fill="#4fd1ff">desktop</tspan></text>
+  <text x="60" y="288" class="sans mute" font-size="13">every session, one JSON line per event</text>
+
+  <g class="mono" font-size="13.5">
+    <text x="60" y="322" class="mute">~/.claude/projects/</text>
+    <text x="60" y="344" class="ink">└─ &lt;project&gt;/</text>
+    <text x="84" y="366" fill="#4fd1ff">├─ &lt;session&gt;.jsonl</text>
+    <text x="84" y="388" class="ink">└─ &lt;session&gt;/subagents/</text>
+    <text x="108" y="410" class="ink">└─ agent-&lt;id&gt;.jsonl</text>
+  </g>
+
+  <rect x="60" y="430" width="280" height="180" rx="10" class="well" stroke="#4fd1ff" stroke-opacity="0.55" stroke-width="1.2"/>
+  <g class="sans" font-size="13.5">
+    <text x="76" y="456"><tspan fill="#4fd1ff">prompt</tspan><tspan class="ink">  → a run starts</tspan></text>
+    <text x="76" y="480"><tspan fill="#4fd1ff">tool_use</tspan><tspan class="ink">  → a node, running</tspan></text>
+    <text x="76" y="504"><tspan fill="#4fd1ff">tool_result</tspan><tspan class="ink">  → done or failed</tspan></text>
+    <text x="76" y="528"><tspan fill="#4fd1ff">thinking</tspan><tspan class="ink">  → tokens and time</tspan></text>
+    <text x="76" y="552"><tspan fill="#4fd1ff">Agent</tspan><tspan class="ink">  → a subagent orbit</tspan></text>
+    <text x="76" y="576"><tspan fill="#4fd1ff">usage</tspan><tspan class="ink">  → token totals</tspan></text>
+  </g>
+  <text x="76" y="598" class="sans mute" font-size="12.5">followed with fs.watch + a 1 s poll</text>
+
+  <!-- arrow 1 → 2 -->
+  <text x="400" y="372" text-anchor="middle" class="sans mute" font-size="12.5">reduce</text>
+  <path d="M368 390 H424" class="flow" stroke="#ffc857"/>
+  <path d="M422 382 L432 390 L422 398" fill="none" stroke="#ffc857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ============ 2 · SEE ============ -->
+  <rect x="440" y="160" width="320" height="470" rx="18" class="card" stroke="#ffc857" stroke-opacity="0.45"/>
+  <circle cx="474" cy="196" r="16" fill="#ffc857"/>
+  <text x="474" y="202" text-anchor="middle" class="sans" font-size="17" font-weight="800" fill="#0b1022">2</text>
+  <text x="502" y="194" class="sans ink" font-size="20" font-weight="700">See</text>
+  <text x="502" y="213" class="sans mute" font-size="13.5">live, next to the chat</text>
+
+  <!-- mini spiral -->
+  <rect x="460" y="232" width="280" height="190" rx="10" class="well"/>
+  <g fill="none" stroke="#4fd1ff" stroke-opacity="0.35" stroke-width="1.2">
+    <circle cx="600" cy="327" r="34"/>
+    <circle cx="600" cy="327" r="62"/>
+    <circle cx="600" cy="327" r="86"/>
+  </g>
+  <path d="M600 327 C 640 300, 660 330, 636 360 S 560 390, 540 340 S 590 250, 660 270 S 700 360, 670 395" fill="none" stroke="#4fd1ff" stroke-width="1.6" stroke-opacity="0.8"/>
+  <circle cx="600" cy="327" r="9" fill="#4fd1ff"/>
+  <circle cx="636" cy="360" r="7" fill="#38bdf8"/>
+  <circle cx="540" cy="340" r="7" fill="#38bdf8"/>
+  <circle cx="660" cy="270" r="9" fill="#38bdf8"/>
+  <circle cx="670" cy="395" r="7" fill="#ffc857"/>
+  <circle cx="686" cy="378" r="4" fill="#fb923c"/>
+  <circle cx="676" cy="256" r="4" fill="#a78bfa"/>
+  <circle cx="646" cy="252" r="4" fill="#22d3ee"/>
+  <circle cx="525" cy="352" r="4" fill="#f472b6"/>
+  <circle cx="515" cy="366" r="3" fill="#f472b6" fill-opacity="0.7"/>
+  <text x="474" y="252" class="sans mute" font-size="11.5">neural map · 2D · 3D · WebGL</text>
+
+  <g class="sans ink" font-size="14.5">
+    <text x="460" y="452">▤  timeline, with subagents indented</text>
+    <text x="460" y="478">◈  agent cards and token meters</text>
+    <text x="460" y="504">❯  thought stream: say, think, tool, error</text>
+    <text x="460" y="530">⊕  grouped by prompt and plan phase</text>
+  </g>
+  <rect x="460" y="550" width="280" height="62" rx="10" fill="#3ddc97" fill-opacity="0.12" stroke="#3ddc97" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="474" y="574" class="sans" font-size="12.5" font-weight="800" letter-spacing="1.5" fill="#3ddc97">LOCAL ONLY</text>
+  <text x="474" y="596" class="sans mute" font-size="13">no network, strict CSP, offline webview</text>
+
+  <!-- arrow 2 → 3 -->
+  <text x="800" y="372" text-anchor="middle" class="sans mute" font-size="12.5">distill</text>
+  <path d="M768 390 H824" class="flow" stroke="#b18cff"/>
+  <path d="M822 382 L832 390 L822 398" fill="none" stroke="#b18cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ============ 3 · REUSE ============ -->
+  <rect x="840" y="160" width="320" height="470" rx="18" class="card" stroke="#b18cff" stroke-opacity="0.45"/>
+  <circle cx="874" cy="196" r="16" fill="#b18cff"/>
+  <text x="874" y="202" text-anchor="middle" class="sans" font-size="17" font-weight="800" fill="#0b1022">3</text>
+  <text x="902" y="194" class="sans ink" font-size="20" font-weight="700">Reuse</text>
+  <text x="902" y="213" class="sans mute" font-size="13.5">a run becomes a method</text>
+
+  <rect x="860" y="232" width="280" height="92" rx="10" class="well" stroke="#b18cff" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="876" y="256" class="sans ink" font-size="15" font-weight="700">Distill</text>
+  <text x="876" y="278" class="sans mute" font-size="13">phases · pitfalls · files · commands</text>
+  <text x="876" y="298" class="sans mute" font-size="13">skills used · outcome</text>
+  <text x="876" y="316" class="mono" font-size="11.5" fill="#b18cff">local · redacted · no LLM</text>
+
+  <path d="M1000 330 V352" class="flow" stroke="#b18cff"/>
+
+  <rect x="860" y="358" width="280" height="110" rx="10" class="well" stroke="#ffc857" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="876" y="382" class="sans ink" font-size="15" font-weight="700">Generalize</text>
+  <text x="876" y="404" class="sans mute" font-size="13">steps · decision points · verification</text>
+  <text x="876" y="428" class="mono" font-size="12" fill="#ffc857">Claude Code CLI  or</text>
+  <text x="876" y="446" class="mono" font-size="12" fill="#ffc857">any OpenAI-compatible endpoint</text>
+  <text x="876" y="462" class="sans mute" font-size="11.5">only after you confirm what is sent</text>
+
+  <path d="M1000 474 V496" class="flow" stroke="#b18cff"/>
+
+  <rect x="860" y="502" width="280" height="108" rx="10" fill="#b18cff" fill-opacity="0.10" stroke="#b18cff" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="876" y="526" class="sans ink" font-size="15" font-weight="700">Save as Skill</text>
+  <text x="876" y="550" class="mono ink" font-size="13">.claude/skills/&lt;name&gt;/SKILL.md</text>
+  <text x="876" y="574" class="sans mute" font-size="13">the next session starts</text>
+  <text x="876" y="592" class="sans mute" font-size="13">from what this one learned</text>
+
+  <!-- footer -->
+  <text x="40" y="674" class="sans mute" font-size="14">Logs never leave your machine. The only outbound path is a generalization you start and confirm, and it sends the redacted skeleton, not the log.</text>
+  <text x="1160" y="700" text-anchor="end" class="sans" font-size="12" font-weight="700" letter-spacing="2" fill="#4fd1ff" fill-opacity="0.75">ASSERT</text>
+</svg>

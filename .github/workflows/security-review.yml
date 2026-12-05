@@ -1,0 +1,81 @@
+# Claude security review (the security-reviewer agent in .claude/agents).
+# - Pull requests: reviews the change and comments. Never blocks merging.
+# - Weekly: reviews the whole extension and files an issue with the report.
+# The build step runs with install scripts off and no persisted credentials;
+# the token with write access is only handed to the Claude action.
+name: Security review (Claude)
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+  schedule:
+    - cron: "41 6 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    # Secrets are not available to PRs from forks.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node scripts/bom.mjs bom-out
+        continue-on-error: true
+
+      - name: Skip (no API key)
+        if: env.HAS_CLAUDE != 'true'
+        run: echo "::notice::ANTHROPIC_API_KEY is not set; Claude security review skipped."
+
+      - name: Review pull request
+        if: env.HAS_CLAUDE == 'true' && github.event_name == 'pull_request'
+        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Use the security-reviewer agent to review the changes of pull
+            request #${{ github.event.pull_request.number }} (diff against
+            origin/${{ github.base_ref }}). Also read bom-out/cbom.cdx.json and
+            bom-out/sbom.cdx.json.
+            Write the agent's report to /tmp/report.md and post it as one PR
+            comment with
+            `gh pr comment ${{ github.event.pull_request.number }} --body-file /tmp/report.md`.
+            Do not modify any repository file.
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "Read,Glob,Grep,Write(/tmp/*),Bash(git diff*),Bash(git log*),Bash(npm audit*),Bash(npm ls*),Bash(gh pr comment*),Bash(gh pr diff*)"
+
+      - name: Full review
+        if: env.HAS_CLAUDE == 'true' && github.event_name != 'pull_request'
+        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Use the security-reviewer agent to review the whole extension:
+            implementation, configuration, CI workflows, dependencies
+            (npm audit, bom-out/sbom.cdx.json) and cryptography
+            (bom-out/cbom.cdx.json). Write the report to /tmp/report.md, then
+            open an issue titled "Security review <YYYY-MM-DD>" with label
+            "security" using `gh issue create --body-file /tmp/report.md`.
+            Do not modify any repository file.
+          claude_args: >-
+            --max-turns 60
+            --allowedTools "Read,Glob,Grep,Write(/tmp/*),Bash(git log*),Bash(npm audit*),Bash(npm ls*),Bash(gh issue create*)"

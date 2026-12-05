@@ -1,0 +1,50 @@
+name: Bug report
+description: Something is wrong or confusing in the visualizer.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please do not attach Claude Code session logs.** They contain your private conversations.
+        If a log is needed to reproduce the bug, sanitize it first:
+        `node scripts/sanitize-fixture.mjs <session.jsonl> <name>` (see CONTRIBUTING.md).
+
+        Security issues: email info@assert.gr instead of opening an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead. Screenshots help (check them for private content).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      placeholder: |
+        1. Open the panel while Claude Code runs a prompt with a subagent
+        2. Switch to the timeline
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: "0.5.0 (Extensions view → Claude Agent Visualizer)"
+    validations:
+      required: true
+  - type: input
+    id: vscode
+    attributes:
+      label: VS Code version and OS
+      placeholder: "1.99, Windows 11"
+  - type: input
+    id: claude
+    attributes:
+      label: Claude Code version and where it runs
+      placeholder: "2.1.336, VS Code extension / CLI / desktop"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Extension output
+      description: From the "Agent Visualizer" channel in the Output panel, if anything is there. It contains no conversation text.
+      render: text

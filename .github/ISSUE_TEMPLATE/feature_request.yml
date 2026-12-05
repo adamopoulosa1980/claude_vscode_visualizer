@@ -1,0 +1,40 @@
+name: Idea or feature request
+description: Suggest a view, an interaction or anything that would help you understand or steer your agent.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea. Rough is fine: a sentence and a sketch are enough to start a conversation.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to see or do?
+      description: The situation you are in when working with an agent, and what is hard to see or do today.
+      placeholder: "When a run takes 40 steps I can't tell which ones were…"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could look or work. Screenshots, sketches or links to similar tools are welcome.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Neural map
+        - Timeline
+        - Agents / subagents
+        - Stream
+        - Distill / generalize / skills
+        - Comparing runs or models
+        - Performance / large sessions
+        - Something else
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to help build it?
+      options:
+        - label: I'd be happy to work on this, with some guidance.

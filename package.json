@@ -1,0 +1,264 @@
+{
+  "name": "claude-agent-visualizer",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "0.5.0",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Alex Adamopoulos",
+    "email": "info@assert.gr",
+    "url": "https://assert.gr"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adamopoulosa1980/claude_vscode_visualizer.git"
+  },
+  "homepage": "https://github.com/adamopoulosa1980/claude_vscode_visualizer#readme",
+  "bugs": {
+    "url": "https://github.com/adamopoulosa1980/claude_vscode_visualizer/issues",
+    "email": "info@assert.gr"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ai-agents",
+    "agentic",
+    "observability",
+    "visualization",
+    "llm",
+    "mcp",
+    "subagents",
+    "developer-tools"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0b1226",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "AI"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "%capabilities.untrustedWorkspaces.description%",
+      "restrictedConfigurations": [
+        "claudeAgentVisualizer.projectsDir",
+        "claudeAgentVisualizer.generalize.provider",
+        "claudeAgentVisualizer.generalize.claude.path",
+        "claudeAgentVisualizer.generalize.custom.baseUrl"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "%capabilities.virtualWorkspaces.description%"
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeAgentVisualizer.open",
+        "title": "%command.open.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "claudeAgentVisualizer.distillLastRun",
+        "title": "%command.distillLastRun.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "claudeAgentVisualizer.toggleAllSessions",
+        "title": "%command.toggleAllSessions.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "claudeAgentVisualizer.generalizeLastRun",
+        "title": "%command.generalizeLastRun.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "claudeAgentVisualizer.setCustomLlmApiKey",
+        "title": "%command.setCustomLlmApiKey.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "claudeAgentVisualizer.forgetTrustedDestinations",
+        "title": "%command.forgetTrustedDestinations.title%",
+        "category": "%command.category%"
+      },
+      {
+        "command": "claudeAgentVisualizer.saveAsSkill",
+        "title": "%command.saveAsSkill.title%",
+        "category": "%command.category%",
+        "icon": "$(save-as)"
+      },
+      {
+        "command": "claudeAgentVisualizer.openInNewWindow",
+        "title": "%command.openInNewWindow.title%",
+        "category": "%command.category%",
+        "icon": "$(multiple-windows)"
+      },
+      {
+        "command": "claudeAgentVisualizer.toggleMaximized",
+        "title": "%command.toggleMaximized.title%",
+        "category": "%command.category%",
+        "icon": "$(screen-full)"
+      }
+    ],
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "claudeAgentVisualizer.projectsDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.projectsDir.description%",
+          "scope": "machine"
+        },
+        "claudeAgentVisualizer.showAllSessions": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.showAllSessions.description%"
+        },
+        "claudeAgentVisualizer.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.showStatusBar.description%"
+        },
+        "claudeAgentVisualizer.generalize.provider": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "custom",
+            "off"
+          ],
+          "enumDescriptions": [
+            "%config.generalize.provider.claude%",
+            "%config.generalize.provider.custom%",
+            "%config.generalize.provider.off%"
+          ],
+          "default": "claude",
+          "scope": "application",
+          "markdownDescription": "%config.generalize.provider.description%"
+        },
+        "claudeAgentVisualizer.generalize.claude.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.generalize.claude.path.description%"
+        },
+        "claudeAgentVisualizer.generalize.claude.model": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "%config.generalize.claude.model.description%"
+        },
+        "claudeAgentVisualizer.generalize.custom.baseUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "%config.generalize.custom.baseUrl.description%"
+        },
+        "claudeAgentVisualizer.generalize.custom.model": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "%config.generalize.custom.model.description%"
+        },
+        "claudeAgentVisualizer.generalize.timeoutSeconds": {
+          "type": "number",
+          "default": 180,
+          "minimum": 10,
+          "maximum": 1800,
+          "scope": "application",
+          "markdownDescription": "%config.generalize.timeoutSeconds.description%"
+        },
+        "claudeAgentVisualizer.appearance": {
+          "type": "string",
+          "enum": [
+            "theme",
+            "neon"
+          ],
+          "enumDescriptions": [
+            "%config.appearance.theme%",
+            "%config.appearance.neon%"
+          ],
+          "default": "theme",
+          "markdownDescription": "%config.appearance.description%"
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "claudeAgentVisualizer.saveAsSkill",
+          "when": "resourceScheme == untitled && resourceLangId == markdown",
+          "group": "navigation"
+        },
+        {
+          "command": "claudeAgentVisualizer.openInNewWindow",
+          "when": "activeWebviewPanelId == claudeAgentVisualizer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "claudeAgentVisualizer.toggleMaximized",
+          "when": "activeWebviewPanelId == claudeAgentVisualizer",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "claudeAgentVisualizer.saveAsSkill",
+          "when": "editorLangId == markdown"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "npm run build:ext && npm run build:web",
+    "build:ext": "node esbuild.mjs",
+    "build:web": "vite build",
+    "watch:ext": "node esbuild.mjs --watch",
+    "watch:web": "vite build --watch",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p gui",
+    "test": "node scripts/vitest.mjs",
+    "l10n:check": "node scripts/check-l10n.mjs --check",
+    "package": "npm run build && vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build",
+    "l10n": "node scripts/check-l10n.mjs",
+    "bom": "node scripts/bom.mjs",
+    "audit:ci": "npm audit --audit-level=low",
+    "icon": "node scripts/icon.mjs",
+    "screenshots": "npm run build:web && node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.0",
+    "three": "^0.178.0"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "^7.0.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.178.1",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0",
+    "vite": "^7.0.0",
+    "vite-plugin-solid": "^2.11.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.8"
+  }
+}

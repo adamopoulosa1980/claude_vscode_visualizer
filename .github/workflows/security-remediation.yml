@@ -1,0 +1,164 @@
+# Finds vulnerable dependencies, upgrades them and, if the upgrade breaks the
+# build, lets Claude fix the code. The result is always a pull request for a
+# human to review, opened against develop (git flow): nothing is merged automatically, and the main build is
+# never blocked by this workflow.
+#
+# Two jobs, so package code never runs next to a write token:
+#   upgrade  (read-only token, no persisted credentials) → patch artifact
+#   open-pr  (write token, runs no package code)        → pull request
+name: Security remediation
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # daily
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-remediation
+  cancel-in-progress: false
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.fix.outputs.changed }}
+    env:
+      HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: develop
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      - name: Audit
+        id: before
+        run: |
+          npm audit --json > /tmp/audit-before.json || true
+          echo "total=$(node -p 'require("/tmp/audit-before.json").metadata?.vulnerabilities?.total ?? 0')" >> "$GITHUB_OUTPUT"
+
+      - name: Upgrade vulnerable dependencies
+        if: steps.before.outputs.total != '0'
+        id: fix
+        run: |
+          npm audit fix --ignore-scripts || true
+          left="$(npm audit --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).metadata?.vulnerabilities?.total ?? 0))')" || true
+          if [ "${left:-0}" != "0" ]; then
+            # Semver-major upgrades too; any code breakage is fixed below.
+            npm audit fix --force --ignore-scripts || true
+          fi
+          npm audit --json > /tmp/audit-after.json || true
+          git diff --quiet -- package.json package-lock.json && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Verify (typecheck, l10n, tests, build)
+        if: steps.fix.outputs.changed == 'true'
+        id: verify
+        continue-on-error: true
+        run: |
+          npm ci --ignore-scripts
+          npm run typecheck && npm run l10n:check && npm test && npm run build
+
+      - name: Claude fixes code broken by the upgrade
+        if: steps.fix.outputs.changed == 'true' && steps.verify.outcome == 'failure' && env.HAS_CLAUDE == 'true'
+        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Dependencies of this VS Code extension were upgraded to fix known
+            vulnerabilities (see /tmp/audit-before.json, /tmp/audit-after.json
+            and `git diff -- package.json package-lock.json`). The verification
+            now fails.
+
+            Fix the source code (src/, gui/, test/, configs) so that all of
+            these pass: npm run typecheck, npm run l10n:check, npm test,
+            npm run build.
+
+            Rules:
+            - Do not downgrade or pin back any package that was upgraded for a
+              security fix, and do not remove the overrides in package.json.
+            - Keep behaviour the same; follow CLAUDE.md.
+            - Do not weaken the webview CSP or add network access.
+            - Do not commit; leave the changes in the working tree.
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run *),Bash(npm test*),Bash(npx tsc *),Bash(npx vitest *),Bash(git diff*),Bash(git status*)"
+
+      - name: Verify again
+        if: steps.fix.outputs.changed == 'true' && steps.verify.outcome == 'failure'
+        id: verify2
+        continue-on-error: true
+        run: npm run typecheck && npm run l10n:check && npm test && npm run build
+
+      - name: Patch and pull request body
+        if: steps.fix.outputs.changed == 'true'
+        env:
+          VERIFY: ${{ steps.verify.outcome }}
+          VERIFY2: ${{ steps.verify2.outcome }}
+        run: |
+          mkdir -p out
+          git add -A -- package.json package-lock.json src gui test scripts '*.config.ts' tsconfig.json
+          git diff --cached --binary > out/remediation.patch
+          status="passing"
+          if [ "$VERIFY" = "failure" ]; then
+            [ "$VERIFY2" = "success" ] && status="passing after code fixes by Claude" || status="FAILING (needs manual work)"
+          fi
+          node -e '
+            const b = require("/tmp/audit-before.json"), a = require("/tmp/audit-after.json");
+            const list = (r) => Object.values(r.vulnerabilities ?? {}).map((x) => `- \`${x.name}\` (${x.severity})`).join("\n") || "- none";
+            const body = [
+              "Automated dependency upgrade for known vulnerabilities.",
+              "",
+              `**Checks:** ${process.argv[1]}`,
+              "",
+              `### Before (${b.metadata?.vulnerabilities?.total ?? 0})`, list(b), "",
+              `### After (${a.metadata?.vulnerabilities?.total ?? 0})`, list(a), "",
+              "Review the lockfile diff and any code changes before merging.",
+              "",
+              "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+            ].join("\n");
+            require("fs").writeFileSync("out/pr-body.md", body);
+          ' "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.fix.outputs.changed == 'true'
+        with:
+          name: remediation
+          path: out/
+
+  open-pr:
+    needs: upgrade
+    if: needs.upgrade.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: develop
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: remediation
+          path: /tmp/remediation
+      # Only git runs here: the patch is applied, no package code is executed.
+      - run: git apply --index /tmp/remediation/remediation.patch
+      - uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        with:
+          branch: security/dependency-remediation
+          base: develop
+          delete-branch: true
+          title: "security: upgrade vulnerable dependencies"
+          commit-message: "security: upgrade vulnerable dependencies"
+          body-path: /tmp/remediation/pr-body.md
+          labels: security, dependencies
