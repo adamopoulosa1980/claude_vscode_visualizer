@@ -72,8 +72,8 @@ pull request with a green CI.
 
 Pushing a tag `vX.Y.Z` (it must match `package.json`) publishes the release:
 `release.yml` attaches the `.vsix`, SBOMs and CBOM to a GitHub release, then
-`publish.yml` sends that same `.vsix` to the Visual Studio Marketplace by
-trusted publishing. Only maintainers push tags.
+`publish.yml` sends that same `.vsix` to the Visual Studio Marketplace and
+Open VSX by trusted publishing. Only maintainers push tags.
 
 ## Pull requests
 

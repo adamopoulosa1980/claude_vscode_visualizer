@@ -8,6 +8,7 @@
 [![CI](https://github.com/adamopoulosa1980/claude_vscode_visualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/adamopoulosa1980/claude_vscode_visualizer?color=4fd1ff)](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
 [![Marketplace](https://img.shields.io/badge/VS%20Marketplace-install-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ASSERT-PC.agent-visualizer-for-claude-code)
+[![Open VSX](https://img.shields.io/badge/Open%20VSX-install-a60ee5?logo=eclipseide&logoColor=white)](https://open-vsx.org/extension/ASSERT-PC/agent-visualizer-for-claude-code)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.90-007ACC?logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)
 [![Claude Code](https://img.shields.io/badge/for-Claude%20Code-D97757)](https://docs.anthropic.com/en/docs/claude-code)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -190,8 +191,12 @@ the Extensions view, or run:
 code --install-extension ASSERT-PC.agent-visualizer-for-claude-code
 ```
 
+In **Cursor, Windsurf, VSCodium** and other editors that use
+[Open VSX](https://open-vsx.org/extension/ASSERT-PC/agent-visualizer-for-claude-code):
+search for the same name in their Extensions view.
+
 Or download the `.vsix` from the [latest release](https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases)
-(the same file the Marketplace serves), then in VS Code: Extensions → `⋯` →
+(the same file both registries serve), then in VS Code: Extensions → `⋯` →
 **Install from VSIX…**, or:
 
 ```
@@ -280,7 +285,7 @@ Only the build gates a change; every security job is **non-blocking**.
 | `security-remediation.yml` | daily, after CI on `master`, manual | Upgrades vulnerable dependencies; if the build then breaks, Claude fixes the code. Opens a PR for review, never merges |
 | `security-review.yml` | PRs, weekly, manual | Claude runs the `security-reviewer` agent: a PR comment, or an issue for the weekly review |
 | `release.yml` | tag `vX.Y.Z` | Builds the `.vsix` and publishes a GitHub release with the SBOMs and CBOM of that version |
-| `publish.yml` | after a successful release, manual | Publishes that release's `.vsix` to the Visual Studio Marketplace by trusted publishing (OIDC); no token is stored |
+| `publish.yml` | after a successful release, manual | Publishes that release's `.vsix` to the Visual Studio Marketplace and Open VSX by trusted publishing (OIDC); no token is stored |
 
 Bills of materials per version (`npm run bom` → `sbom/<version>/`):
 `sbom.cdx.json` (what ships in the `.vsix`), `sbom-build.cdx.json` (the build

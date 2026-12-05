@@ -1,4 +1,5 @@
-# Publishes the .vsix of a finished release to the Visual Studio Marketplace.
+# Publishes the .vsix of a finished release to the Visual Studio Marketplace
+# and to Open VSX.
 #
 # Trusted publishing (OIDC): no token is stored in the repository. The
 # Marketplace policy of publisher ASSERT-PC names this repository and this
@@ -8,7 +9,7 @@
 # It publishes the exact .vsix attached to the GitHub release (built by
 # release.yml), never a rebuild. Runs after a successful Release run, or by
 # hand for a tag (to retry). A version already on the Marketplace is skipped.
-name: Publish to Marketplace
+name: Publish to Marketplace and Open VSX
 
 on:
   workflow_run:
@@ -56,3 +57,39 @@ jobs:
         run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "agent-visualizer-for-claude-code-$TAG.vsix" --dir vsix
       - name: Publish (trusted publishing)
         run: npx vsce publish --oidc --skip-duplicate --packagePath "vsix/agent-visualizer-for-claude-code-$TAG.vsix"
+
+  # Open VSX (open-vsx.org): the registry of Cursor, Windsurf, VSCodium, Gitpod
+  # and Theia. Same .vsix, same trusted publishing: the namespace ASSERT-PC
+  # names this repository and workflow. Runs only once the repository
+  # variable OPEN_VSX_PUBLISH is "true" (set after the namespace is ready), and
+  # never fails the Marketplace job. ovsx comes from the lockfile of the
+  # workflow's own commit, so a retry of an older tag still uses a pinned
+  # ovsx.
+  open-vsx:
+    if: vars.OPEN_VSX_PUBLISH == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.workflow_run.head_branch }}
+    steps:
+      - name: Check tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $TAG"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      # Only for the pinned ovsx; no install scripts run.
+      - run: npm ci --ignore-scripts
+      - name: Download the release .vsix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "agent-visualizer-for-claude-code-$TAG.vsix" --dir vsix
+      - name: Publish (trusted publishing)
+        run: npx ovsx publish --trusted-publishing --skip-duplicate --packagePath "vsix/agent-visualizer-for-claude-code-$TAG.vsix"
