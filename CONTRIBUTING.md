@@ -46,7 +46,7 @@ npm run l10n:check
 Press **F5** in VS Code to start an Extension Development Host with the
 extension loaded, then run **Agent Visualizer: Open**.
 
-`npm run screenshots` regenerates the README images from a synthetic demo
+`npm run screenshots` and `npm run demo-gif` regenerate the README images and animation from a synthetic demo
 session (`scripts/demo-session.ts`), never from real logs.
 
 ## Branches (git flow)

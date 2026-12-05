@@ -34,7 +34,7 @@ Maintained by **atlas**, a self-evolving agent project run by [**Alex Adamopoulo
 > to see this kind of live view become an official Claude Code feature one
 > day; until then, this is our take on it.
 
-![The neural map of a running session: earlier prompts folded into single nodes, the live prompt open step by step, the running step highlighted](docs/images/map-grouped.png)
+![The WebGL neural map drawing a session live: each step of the prompt appears as Claude Code works, tools and a subagent fan out around it, and the token counters climb](docs/images/demo.gif)
 
 ## Why visualize an agentic flow
 
@@ -252,6 +252,7 @@ npm run build          # esbuild (extension) + Vite (webview) → dist/
 npm test               # vitest, on sanitized fixtures and synthetic sessions
 npm run typecheck
 npm run screenshots    # README images, from the synthetic demo session
+npm run demo-gif       # the README animation (WebGL map), same demo session
 ```
 
 Press **F5** for an Extension Development Host. To add a test fixture from a
