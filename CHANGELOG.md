@@ -6,8 +6,8 @@ All notable changes to Agent Visualizer for Claude Code. Versions follow
 ## [0.5.1] - 2026-12-05
 
 ### Fixed
-- The Marketplace page showed the logo markup as text, and the
-  "not an official Anthropic product" note as a raw [!NOTE] marker, in thedescription.
+- The Marketplace description showed raw markup: the logo `<picture>` block
+  and the `[!NOTE]` marker of the "not an official Anthropic product" note.
 
 ### Changed
 - No longer marked as a preview.
