@@ -19,6 +19,7 @@
 [![i18n](https://img.shields.io/badge/i18n-ready-ffc857)](#languages-i18n)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f2f5ff)](LICENSE)
 [![Unofficial](https://img.shields.io/badge/Anthropic-unofficial%20community%20extension-9aa6c7)](#not-an-official-anthropic-product)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-1f6feb)](https://deepwiki.com/adamopoulosa1980/claude_vscode_visualizer)
 
 **A live view of what Claude Code is doing**: steps, tool calls, subagents,
 reasoning time and tokens, drawn as a neural map, a timeline and an event

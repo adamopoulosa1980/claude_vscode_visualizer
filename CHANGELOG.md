@@ -3,6 +3,11 @@
 All notable changes to Agent Visualizer for Claude Code. Versions follow
 [semantic versioning](https://semver.org).
 
+## [0.5.3] - 2026-12-06
+
+### Added
+- Ask DeepWiki badge in the description.
+
 ## [0.5.2] - 2026-12-06
 
 ### Added
@@ -58,6 +63,7 @@ First public release.
   (non-blocking); SBOM and CBOM (CycloneDX 1.6) attached to every release.
 - Published to the Visual Studio Marketplace by trusted publishing (OIDC).
 
+[0.5.3]: https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases/tag/v0.5.3
 [0.5.2]: https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases/tag/v0.5.2
 [0.5.1]: https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases/tag/v0.5.1
 [0.5.0]: https://github.com/adamopoulosa1980/claude_vscode_visualizer/releases/tag/v0.5.0
